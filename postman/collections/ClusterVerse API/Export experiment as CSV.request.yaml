@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/experiments/{{experiment_id}}/export?format=csv'
+order: 13000
+queryParams:
+  - key: format
+    value: csv
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 200', () => pm.response.to.have.status(200));
+
+      pm.test('one line per row plus a header', () => pm.expect(pm.response.text().trim().split(/\r?\n/)).to.have.length(301));

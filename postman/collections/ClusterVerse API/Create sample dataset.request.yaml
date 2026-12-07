@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/datasets/samples/blobs'
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 201', () => pm.response.to.have.status(201));
+
+      const data = pm.response.json().data;
+      pm.test('is labelled as a sample', () => pm.expect(data.is_sample).to.be.true);
+      pm.collectionVariables.set('dataset_id', data.id);

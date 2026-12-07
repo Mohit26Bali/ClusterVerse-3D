@@ -1,0 +1,26 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/jobs/{{job_id}}'
+order: 10000
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      return new Promise((resolve) => setTimeout(resolve, 500));
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 200', () => pm.response.to.have.status(200));
+
+      const job = pm.response.json().data;
+      const polls = Number(pm.collectionVariables.get('polls')) + 1;
+      pm.collectionVariables.set('polls', polls);
+      if (['queued', 'running'].includes(job.state) && polls < 240) {
+        pm.execution.setNextRequest('Wait for job');
+      } else {
+        pm.test('job succeeded', () => pm.expect(job.state).to.eql('succeeded'));
+        pm.test('three runs on 300 rows', () => {
+          pm.expect(job.result.runs).to.have.length(3);
+          job.result.runs.forEach((run) => pm.expect(run.labels).to.have.length(300));
+        });
+      }

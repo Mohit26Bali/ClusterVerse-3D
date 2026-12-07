@@ -1,0 +1,30 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/clustering/run'
+order: 8000
+body:
+  type: json
+  content: |-
+    {
+      "dataset_id": "{{dataset_id}}",
+      "preprocessing": {
+        "features": [
+          "x",
+          "y"
+        ],
+        "scaler": "standard"
+      },
+      "algorithm": {
+        "name": "kmeans",
+        "params": {
+          "k": 0
+        }
+      }
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 422', () => pm.response.to.have.status(422));
+
+      pm.test('no traceback', () => pm.expect(pm.response.text()).to.not.include('Traceback'));

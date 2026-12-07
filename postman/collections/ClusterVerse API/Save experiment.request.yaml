@@ -1,0 +1,18 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/experiments'
+order: 11000
+body:
+  type: json
+  content: |-
+    {
+      "job_id": "{{job_id}}",
+      "name": "Collection run"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 201', () => pm.response.to.have.status(201));
+
+      pm.collectionVariables.set('experiment_id', pm.response.json().data.id);

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-e2e/
+coverage/
+playwright-report/
+.e2e-data/
+test-results/
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.local
+.env.*.local
+
+# Runtime data: uploaded datasets and the experiment database
+/data/
+
+# OS and editor
+.DS_Store
+Thumbs.db

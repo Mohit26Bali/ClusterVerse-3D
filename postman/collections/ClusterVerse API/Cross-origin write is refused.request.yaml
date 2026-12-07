@@ -1,0 +1,12 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/datasets/samples/blobs'
+order: 4000
+headers:
+  - key: Origin
+    value: 'http://evil.example'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 403', () => pm.response.to.have.status(403));

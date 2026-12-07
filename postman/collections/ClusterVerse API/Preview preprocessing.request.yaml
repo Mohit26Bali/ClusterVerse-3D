@@ -1,0 +1,24 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/preprocessing/preview'
+order: 7000
+body:
+  type: json
+  content: |-
+    {
+      "dataset_id": "{{dataset_id}}",
+      "preprocessing": {
+        "features": [
+          "x",
+          "y"
+        ],
+        "scaler": "standard"
+      }
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 200', () => pm.response.to.have.status(200));
+
+      pm.test('keeps all rows', () => pm.expect(pm.response.json().data.report.rows_out).to.eql(300));

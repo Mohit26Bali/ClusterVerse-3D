@@ -1,0 +1,12 @@
+$kind: collection
+name: ClusterVerse API
+description: End-to-end check of a running local server. Run the requests in order.
+variables:
+  - key: base_url
+    value: 'http://127.0.0.1:8000/api'
+  - key: dataset_id
+    value: ''
+  - key: job_id
+    value: ''
+  - key: experiment_id
+    value: ''
