@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Design tokens: docs/04-ui-design-system.md */
+@theme {
+  --color-bg: #080b14;
+  --color-surface: #101626;
+  --color-elevated: #151e30;
+  --color-border: #232e47;
+  --color-text: #e6eaf5;
+  --color-muted: #9aa5bf;
+  --color-violet: #8b5cf6;
+  --color-violet-hover: #a78bfa;
+  --color-cyan: #22d3ee;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #fb7185;
+  --color-noise: #6b7280;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-dialog: 14px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans text-sm antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
