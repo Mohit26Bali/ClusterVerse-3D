@@ -1,6 +1,7 @@
 /** Pure construction of cluster scatter traces, kept separate so it can be tested. */
 import type { Data } from "plotly.js";
 import { clusterStyle, NOISE } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 
 export const MAX_POINTS_3D = 20_000;
 const MAX_LABELLED_CLUSTERS = 30;
@@ -76,6 +77,19 @@ export function clusterTraces(input: ScatterInput): { traces: Data[]; shown: num
   });
 
   if (centroids && centroids.length > 0) {
+    // A soft halo, in neon only, so the centroids read as the focus. Data points never glow, and
+    // 3D has none: depth sorting turns it into a smudge.
+    if (palette().glow && !is3d) {
+      traces.push({
+        type: "scatter",
+        mode: "markers",
+        x: centroids.map((c) => c[0]!),
+        y: centroids.map((c) => c[1]!),
+        hoverinfo: "skip",
+        showlegend: false,
+        marker: { color: palette().accent, opacity: 0.18, size: 24, line: { width: 0 } },
+      } as Data);
+    }
     traces.push({
       type: is3d ? "scatter3d" : "scatter",
       mode: "markers",
@@ -85,7 +99,7 @@ export function clusterTraces(input: ScatterInput): { traces: Data[]; shown: num
       ...(is3d ? { z: centroids.map((c) => c[2]!) } : {}),
       text: centroids.map((_, i) => `Centroid of cluster ${i}`),
       hovertemplate: `%{text}<br>${hover}<extra></extra>`,
-      marker: { color: "#ffffff", size: is3d ? 6 : 14, symbol: is3d ? "diamond-open" : "star-diamond-open", line: { color: "#ffffff", width: 2 } },
+      marker: { color: palette().ink, size: is3d ? 6 : 14, symbol: is3d ? "diamond-open" : "star-diamond-open", line: { color: palette().ink, width: 2 } },
     } as Data);
   }
   // Number labels at each cluster's median position: a second cue besides colour. They are
@@ -102,7 +116,7 @@ export function clusterTraces(input: ScatterInput): { traces: Data[]; shown: num
       ...(is3d ? { z: at(2) } : {}),
       text: named.map(String),
       textposition: centroids?.length ? "top right" : "middle center",
-      textfont: { color: "#ffffff", size: 16, shadow: "0 0 4px #080b14, 0 0 4px #080b14" },
+      textfont: { color: "#ffffff", size: 16, shadow: `0 0 4px ${palette().labelShadow}, 0 0 4px ${palette().labelShadow}` },
       hoverinfo: "skip",
       showlegend: false,
     } as Data);

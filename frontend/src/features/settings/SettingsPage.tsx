@@ -3,10 +3,12 @@ import { useState } from "react";
 import { SessionGate } from "@/app/SessionGate";
 import { ErrorNotice } from "@/components/feedback/messages";
 import { Button } from "@/components/ui/button";
+import { Segmented } from "@/components/ui/fields";
 import { PageHeader, Panel, Table } from "@/components/ui/layout";
 import { apiRequest } from "@/lib/api/client";
 import { SESSION_KEY, useSession } from "@/lib/api/session";
 import { formatCount } from "@/lib/format";
+import { useTheme } from "@/lib/theme";
 import { useWorkspace } from "@/stores/workspace";
 
 const LIMIT_LABELS: Record<string, string> = {
@@ -62,6 +64,7 @@ function DeleteData() {
 
 function Content() {
   const session = useSession().data!.data;
+  const { theme, setTheme } = useTheme();
   return (
     <div className="space-y-4">
       <Panel title="Privacy and retention">
@@ -81,6 +84,17 @@ function Content() {
             formatCount(key.endsWith("_bytes") ? Math.round(value / 1_048_576) : value),
           ])}
         />
+      </Panel>
+      <Panel title="Appearance">
+        <Segmented
+          label="Theme"
+          value={theme}
+          onChange={setTheme}
+          options={[{ value: "standard", label: "Standard" }, { value: "neon", label: "Neon" }]}
+        />
+        <p className="mt-2 text-xs text-muted">
+          Neon brightens the interface and adds glow to panels, buttons and centroid markers. Data points never glow, and both themes use cluster colours that were checked for colour-vision differences and contrast. Switching rebuilds the page, so text typed into a field is lost.
+        </p>
       </Panel>
       <Panel title="Motion">
         <p className="text-muted">Animations follow your operating system’s “reduce motion” setting. Simulators move only when you press Play or step.</p>

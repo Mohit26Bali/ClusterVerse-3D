@@ -1,4 +1,5 @@
-import { DIVERGING, SERIES } from "@/lib/colors";
+import { seriesColor } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import type { NumericSummary } from "@/lib/api/types";
 import { formatNumber } from "@/lib/format";
 import { Chart } from "./Chart";
@@ -17,7 +18,7 @@ export function Histogram({ label, summary, height = 180 }: { label: string; sum
           x: centres,
           y: summary.histogram_counts,
           width: summary.histogram_counts.map((_, i) => (edges[i + 1]! - edges[i]!) * 0.94),
-          marker: { color: SERIES },
+          marker: { color: seriesColor() },
           customdata: summary.histogram_counts.map(
             (_, i) => `${formatNumber(edges[i])} to ${formatNumber(edges[i + 1])}`,
           ),
@@ -42,7 +43,7 @@ export function CorrelationHeatmap({ columns, values }: { columns: string[]; val
           z: values,
           zmin: -1,
           zmax: 1,
-          colorscale: DIVERGING,
+          colorscale: palette().diverging,
           xgap: 2,
           ygap: 2,
           hoverongaps: false,
@@ -75,7 +76,7 @@ export function LineChart({ label, x, y, xTitle, yTitle, mark }: LineProps) {
           mode: x.length > 60 ? "lines" : "lines+markers",
           x,
           y,
-          line: { color: SERIES, width: 2 },
+          line: { color: seriesColor(), width: 2 },
           marker: { size: 8 },
           connectgaps: false,
           hovertemplate: `${xTitle}: %{x}<br>${yTitle}: %{y:.4g}<extra></extra>`,
@@ -87,12 +88,12 @@ export function LineChart({ label, x, y, xTitle, yTitle, mark }: LineProps) {
         shapes: mark
           ? [
               mark.x !== undefined
-                ? { type: "line", x0: mark.x, x1: mark.x, yref: "paper", y0: 0, y1: 1, line: { color: "#e6eaf5", width: 1 } }
-                : { type: "line", xref: "paper", x0: 0, x1: 1, y0: mark.y, y1: mark.y, line: { color: "#e6eaf5", width: 1 } },
+                ? { type: "line", x0: mark.x, x1: mark.x, yref: "paper", y0: 0, y1: 1, line: { color: palette().ink, width: 1 } }
+                : { type: "line", xref: "paper", x0: 0, x1: 1, y0: mark.y, y1: mark.y, line: { color: palette().ink, width: 1 } },
             ]
           : [],
         annotations: mark
-          ? [{ text: mark.text, showarrow: false, xref: mark.x !== undefined ? "x" : "paper", x: mark.x ?? 0.02, yref: mark.x !== undefined ? "paper" : "y", y: mark.x !== undefined ? 1 : mark.y, xanchor: "left", yanchor: "bottom", font: { color: "#e6eaf5" } }]
+          ? [{ text: mark.text, showarrow: false, xref: mark.x !== undefined ? "x" : "paper", x: mark.x ?? 0.02, yref: mark.x !== undefined ? "paper" : "y", y: mark.x !== undefined ? 1 : mark.y, xanchor: "left", yanchor: "bottom", font: { color: palette().ink } }]
           : [],
       }}
     />

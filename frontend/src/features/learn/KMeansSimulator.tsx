@@ -8,7 +8,8 @@ import { Field, Select } from "@/components/ui/fields";
 import { Panel, Table } from "@/components/ui/layout";
 import type { KMeansTraceResult } from "@/lib/api/types";
 import { useStoredJob } from "@/lib/api/useStoredJob";
-import { clusterStyle, NOISE_COLOR } from "@/lib/colors";
+import { clusterStyle } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatNumber } from "@/lib/format";
 import { Controls } from "./Controls";
 import { describeKmeansFrame, STOP_REASONS } from "./replay";
@@ -38,7 +39,7 @@ function Player({ result }: { result: KMeansTraceResult }) {
       hovertemplate: "%{text}<extra></extra>",
       marker:
         id === -1
-          ? { color: NOISE_COLOR, size: 8, symbol: "circle-open" }
+          ? { color: palette().noise, size: 8, symbol: "circle-open" }
           : { color: style.color, size: 8, symbol: style.symbol2d },
     } as Data;
   });
@@ -75,7 +76,7 @@ function Player({ result }: { result: KMeansTraceResult }) {
           mode: "lines",
           x: [positions[selected]![0]!, centroids[k]![0]!],
           y: [positions[selected]![1]!, centroids[k]![1]!],
-          line: { color: "#e6eaf5", width: frame.labels?.[selected] === k ? 2 : 0.75 },
+          line: { color: palette().ink, width: frame.labels?.[selected] === k ? 2 : 0.75 },
           hoverinfo: "skip",
         }))
       : [];

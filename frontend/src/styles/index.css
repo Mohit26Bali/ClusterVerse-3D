@@ -3,6 +3,9 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 /* Design tokens: docs/04-ui-design-system.md */
+/* `neon:` styles an element only while the Neon theme is on. */
+@custom-variant neon ([data-theme="neon"] &);
+
 @theme {
   --color-bg: #080b14;
   --color-surface: #101626;
@@ -24,6 +27,35 @@
   --radius-control: 6px;
   --radius-card: 10px;
   --radius-dialog: 14px;
+}
+
+/* Neon theme: deeper violet-black surfaces, brighter accents. Every text colour was checked
+   for at least 4.5:1 contrast on the surfaces it appears on. */
+[data-theme="neon"] {
+  --color-bg: #05020f;
+  --color-surface: #0b0618;
+  --color-elevated: #120a26;
+  --color-border: #2a1b55;
+  --color-text: #f1ecff;
+  --color-muted: #a79bd1;
+  --color-violet: #b266ff;
+  --color-violet-hover: #c58cff;
+  --color-cyan: #00f0ff;
+  --color-success: #39ff9a;
+  --color-warning: #ffe14d;
+  --color-error: #ff4d8d;
+  --color-noise: #8c84ad;
+}
+
+[data-theme="neon"] body {
+  background-image:
+    radial-gradient(60rem 36rem at 90% -8%, rgb(178 102 255 / 0.16), transparent 70%),
+    radial-gradient(48rem 34rem at -8% 108%, rgb(0 240 255 / 0.09), transparent 70%);
+  background-attachment: fixed;
+}
+
+[data-theme="neon"] :focus-visible {
+  box-shadow: 0 0 10px 1px var(--color-cyan);
 }
 
 @layer base {

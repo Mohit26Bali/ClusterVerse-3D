@@ -11,7 +11,7 @@ interface PanelProps {
 export function Panel({ title, actions, children, className }: PanelProps) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={cn("min-w-0 rounded-card border border-border bg-surface", className)}>
+    <section aria-labelledby={id} className={cn("min-w-0 rounded-card border border-border bg-surface neon:border-violet/25 neon:shadow-[0_0_28px_-14px_var(--color-violet)]", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <h2 id={id} className="font-semibold">
           {title}
@@ -26,7 +26,7 @@ export function Panel({ title, actions, children, className }: PanelProps) {
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight neon:[text-shadow:0_0_22px_color-mix(in_oklab,var(--color-violet)_55%,transparent)]">{title}</h1>
       {children && <p className="mt-1 text-muted">{children}</p>}
     </div>
   );
@@ -34,7 +34,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
 
 export function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
   return (
-    <div className="rounded-card border border-border bg-surface p-3">
+    <div className="rounded-card border border-border bg-surface p-3 neon:border-cyan/25 neon:shadow-[0_0_20px_-12px_var(--color-cyan)]">
       <dt className="text-xs text-muted">{label}</dt>
       <dd className="mt-1 text-xl font-semibold">{value}</dd>
       {note && <dd className="mt-1 text-xs text-muted">{note}</dd>}

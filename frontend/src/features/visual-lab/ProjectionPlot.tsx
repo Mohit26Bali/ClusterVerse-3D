@@ -1,7 +1,8 @@
 import type { Data, Layout, PlotMouseEvent } from "plotly.js";
 import { Chart } from "@/components/charts/Chart";
 import { clusterTraces, displayIndices, MAX_POINTS_3D } from "@/components/charts/clusters";
-import { SERIES } from "@/lib/colors";
+import { seriesColor } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatCount, formatNumber } from "@/lib/format";
 
 export type Colouring =
@@ -18,12 +19,6 @@ interface Props {
   equal: boolean;
   onSelect?: (index: number) => void;
 }
-
-const SEQUENTIAL: [number, string][] = [
-  [0, "#0e3d7e"],
-  [0.5, "#338ced"],
-  [1, "#cce3fd"],
-];
 
 export function ProjectionPlot({ label, coordinates, rowIndices, axisLabels, colouring, equal, onSelect }: Props) {
   const is3d = axisLabels.length === 3;
@@ -57,11 +52,11 @@ export function ProjectionPlot({ label, coordinates, rowIndices, axisLabels, col
           ? {
               size: is3d ? 4 : 8,
               color: shown.map((i) => feature.values[i]!),
-              colorscale: SEQUENTIAL,
+              colorscale: palette().sequential,
               showscale: true,
               colorbar: { title: { text: feature.name, side: "right" }, thickness: 12 },
             }
-          : { size: is3d ? 4 : 8, color: SERIES, opacity: 0.85 },
+          : { size: is3d ? 4 : 8, color: seriesColor(), opacity: 0.85 },
       } as Data,
     ];
   }
@@ -75,9 +70,9 @@ export function ProjectionPlot({ label, coordinates, rowIndices, axisLabels, col
           // Room for the colour bar and its title.
           margin: { l: 0, r: colouring.type === "feature" ? 72 : 0, t: 0, b: 0 },
           scene: {
-            xaxis: { title: { text: axisLabels[0] }, gridcolor: "#232e47" },
-            yaxis: { title: { text: axisLabels[1] }, gridcolor: "#232e47" },
-            zaxis: { title: { text: axisLabels[2] }, gridcolor: "#232e47" },
+            xaxis: { title: { text: axisLabels[0] }, gridcolor: palette().grid },
+            yaxis: { title: { text: axisLabels[1] }, gridcolor: palette().grid },
+            zaxis: { title: { text: axisLabels[2] }, gridcolor: palette().grid },
             aspectmode: equal ? "data" : "cube",
           },
         }

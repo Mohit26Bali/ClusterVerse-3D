@@ -7,7 +7,8 @@ import { Field, Select } from "@/components/ui/fields";
 import { Panel } from "@/components/ui/layout";
 import type { DBSCANTraceResult } from "@/lib/api/types";
 import { useStoredJob } from "@/lib/api/useStoredJob";
-import { clusterStyle, NOISE_COLOR } from "@/lib/colors";
+import { clusterStyle } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatNumber } from "@/lib/format";
 import { Controls } from "./Controls";
 import { dbscanState, describeDbscanEvent, UNASSIGNED } from "./replay";
@@ -49,7 +50,7 @@ function Player({ result, request, settings }: { result: DBSCANTraceResult; requ
       hovertemplate: "%{text}<extra></extra>",
       marker:
         id === UNASSIGNED
-          ? { color: NOISE_COLOR, size: 8, symbol: done ? "x-thin-open" : "circle-open", line: { color: NOISE_COLOR, width: 1.5 } }
+          ? { color: palette().noise, size: 8, symbol: done ? "x-thin-open" : "circle-open", line: { color: palette().noise, width: 1.5 } }
           : { color: style.color, symbol: style.symbol2d, size: members.map((i) => (trace.is_core[i] ? 10 : 7)) },
     } as Data;
   });
@@ -87,7 +88,7 @@ function Player({ result, request, settings }: { result: DBSCANTraceResult; requ
                     x1: at[event.row]![0]! + radius,
                     y0: at[event.row]![1]! - radius,
                     y1: at[event.row]![1]! + radius,
-                    line: { color: "#e6eaf5", width: 1 },
+                    line: { color: palette().ink, width: 1 },
                   },
                 ]
               : [],

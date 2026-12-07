@@ -8,6 +8,7 @@ import { Panel, Table } from "@/components/ui/layout";
 import { useComputed } from "@/lib/api/jobs";
 import type { ClusterRunResult } from "@/lib/api/types";
 import { clusterStyle } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatCount, formatNumber } from "@/lib/format";
 
 const TABLE_ROWS = 100;
@@ -88,9 +89,9 @@ export function ClusterPlot({ result, data }: Props) {
         ? {
             margin: { l: 0, r: 0, t: 0, b: 0 },
             scene: {
-              xaxis: { title: { text: labels[0] }, gridcolor: "#232e47" },
-              yaxis: { title: { text: labels[1] }, gridcolor: "#232e47" },
-              zaxis: { title: { text: labels[2] }, gridcolor: "#232e47" },
+              xaxis: { title: { text: labels[0] }, gridcolor: palette().grid },
+              yaxis: { title: { text: labels[1] }, gridcolor: palette().grid },
+              zaxis: { title: { text: labels[2] }, gridcolor: palette().grid },
               aspectmode: view === "pca" ? "data" : "cube",
             },
           }
@@ -99,7 +100,7 @@ export function ClusterPlot({ result, data }: Props) {
             yaxis: { title: { text: labels[1] }, ...(equal ? { scaleanchor: "x" as const } : {}) },
             shapes:
               centre && radius !== null
-                ? [{ type: "circle", x0: centre[0]! - radius, x1: centre[0]! + radius, y0: centre[1]! - radius, y1: centre[1]! + radius, line: { color: "#e6eaf5", width: 1 } }]
+                ? [{ type: "circle", x0: centre[0]! - radius, x1: centre[0]! + radius, y0: centre[1]! - radius, y1: centre[1]! + radius, line: { color: palette().ink, width: 1 } }]
                 : [],
           }),
     };

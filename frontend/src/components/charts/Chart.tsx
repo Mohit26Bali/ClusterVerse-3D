@@ -1,18 +1,21 @@
 import type { Config, Data, Layout, PlotMouseEvent } from "plotly.js";
 import { lazy, Suspense, useState } from "react";
 import { Loading } from "@/components/feedback/messages";
+import { palette } from "@/lib/theme";
 
 const Plot = lazy(() => import("./Plot"));
 
-const GRID = "#232e47";
-const axis = { gridcolor: GRID, zerolinecolor: GRID, linecolor: GRID, automargin: true };
+const axisFor = (grid: string) => ({ gridcolor: grid, zerolinecolor: grid, linecolor: grid, automargin: true });
 
-export const BASE_LAYOUT: Partial<Layout> = {
-  paper_bgcolor: "rgba(0,0,0,0)",
-  plot_bgcolor: "rgba(0,0,0,0)",
-  font: { family: "Inter Variable, system-ui, sans-serif", size: 12, color: "#9aa5bf" },
-  margin: { l: 48, r: 16, t: 8, b: 40 },
-  hoverlabel: { bgcolor: "#151e30", bordercolor: GRID, font: { color: "#e6eaf5" } },
+export const baseLayout = (): Partial<Layout> => {
+  const colors = palette();
+  return {
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "Inter Variable, system-ui, sans-serif", size: 12, color: colors.muted },
+    margin: { l: 48, r: 16, t: 8, b: 40 },
+    hoverlabel: { bgcolor: colors.hoverBackground, bordercolor: colors.grid, font: { color: colors.ink } },
+  };
 };
 
 const CONFIG: Partial<Config> = {
@@ -37,12 +40,12 @@ export function Chart({ label, data, layout, height = 280, onClick }: ChartProps
         <Plot
           data={data}
           layout={{
-            ...BASE_LAYOUT,
+            ...baseLayout(),
             height,
             autosize: true,
             ...layout,
-            xaxis: { ...axis, ...layout?.xaxis },
-            yaxis: { ...axis, ...layout?.yaxis },
+            xaxis: { ...axisFor(palette().grid), ...layout?.xaxis },
+            yaxis: { ...axisFor(palette().grid), ...layout?.yaxis },
           }}
           config={CONFIG}
           useResizeHandler

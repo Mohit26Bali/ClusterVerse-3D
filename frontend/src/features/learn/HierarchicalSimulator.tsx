@@ -8,13 +8,12 @@ import { Field, Select } from "@/components/ui/fields";
 import { Panel } from "@/components/ui/layout";
 import type { HierarchicalTraceResult } from "@/lib/api/types";
 import { useStoredJob } from "@/lib/api/useStoredJob";
-import { CLUSTER_COLORS, clusterStyle, NOISE_COLOR, SERIES } from "@/lib/colors";
+import { CLUSTER_SLOTS, clusterStyle, seriesColor } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatNumber } from "@/lib/format";
 import { Controls } from "./Controls";
 import { dataOf, SimChart, useSimulatorData, useTracePositions, type SimulatorProps } from "./shared";
 import { usePlayback } from "./usePlayback";
-
-const MERGING = "#d28e05";
 
 function Player({ result, request }: { result: HierarchicalTraceResult; request: object }) {
   const { trace, context, points } = result;
@@ -30,14 +29,14 @@ function Player({ result, request }: { result: HierarchicalTraceResult; request:
   const rowNumber = (i: number) => context.row_indices[i]! + 1;
 
   // While there are many clusters only the latest merge stands out; with few, every cluster does.
-  const byCluster = clusters <= CLUSTER_COLORS.length;
+  const byCluster = clusters <= CLUSTER_SLOTS;
   const sizes = new Map<number, number>();
   for (const label of labels) sizes.set(label, (sizes.get(label) ?? 0) + 1);
   const merged = new Set(step?.members ?? []);
   const style = (i: number) => {
     if (byCluster) return { color: clusterStyle(labels[i]!).color, symbol: clusterStyle(labels[i]!).symbol2d };
-    if (merged.has(i)) return { color: MERGING, symbol: "diamond" };
-    return (sizes.get(labels[i]!) ?? 1) > 1 ? { color: SERIES, symbol: "circle" } : { color: NOISE_COLOR, symbol: "circle-open" };
+    if (merged.has(i)) return { color: palette().merging, symbol: "diamond" };
+    return (sizes.get(labels[i]!) ?? 1) > 1 ? { color: seriesColor(), symbol: "circle" } : { color: palette().noise, symbol: "circle-open" };
   };
   const scatter = {
     type: "scatter",
@@ -47,7 +46,7 @@ function Player({ result, request }: { result: HierarchicalTraceResult; request:
     customdata: at.map((_, i) => i),
     text: at.map((_, i) => String(rowNumber(i))),
     textposition: "top center",
-    textfont: { size: 10, color: "#9aa5bf" },
+    textfont: { size: 10, color: palette().muted },
     hovertemplate: "Row %{text}<extra></extra>",
     marker: { size: 11, color: at.map((_, i) => style(i).color), symbol: at.map((_, i) => style(i).symbol) },
   } as Data;
@@ -63,7 +62,7 @@ function Player({ result, request }: { result: HierarchicalTraceResult; request:
       mode: "lines",
       x: chosen.flatMap(([, i]) => [...drawn.icoord[i]!, null]) as number[],
       y: chosen.flatMap(([d]) => [...d, null]) as number[],
-      line: { color: applied ? "#e6eaf5" : "#3a4663", width: applied ? 2 : 1 },
+      line: { color: applied ? palette().ink : palette().linkFaint, width: applied ? 2 : 1 },
       hoverinfo: "skip",
     };
   };
@@ -101,7 +100,7 @@ function Player({ result, request }: { result: HierarchicalTraceResult; request:
               zeroline: false,
             },
             yaxis: { title: { text: "merge distance" }, rangemode: "tozero" },
-            shapes: step ? [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: height, y1: height, line: { color: "#22d3ee", width: 1 } }] : [],
+            shapes: step ? [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: height, y1: height, line: { color: palette().accent, width: 1 } }] : [],
           }}
         />
       </Panel>
@@ -115,7 +114,7 @@ function Player({ result, request }: { result: HierarchicalTraceResult; request:
               z: trace.distances,
               x: axisNames,
               y: axisNames,
-              colorscale: [[0, "#cce3fd"], [1, "#0e3d7e"]],
+              colorscale: palette().distances,
               hovertemplate: "%{y} to %{x}: %{z:.3f}<extra></extra>",
             },
           ]}

@@ -95,3 +95,42 @@ test("the keyboard reaches the content and the navigation", async ({ page }) => 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "Data Explorer" })).toBeVisible();
 });
+
+test("the neon theme can be switched, is remembered, and passes the same audit", async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+
+  await page.goto("/");
+  expect(await theme()).toBe("standard");
+  await page.getByRole("button", { name: "Neon theme: off" }).click();
+  await expect.poll(theme).toBe("neon");
+  await page.reload();
+  expect(await theme()).toBe("neon");
+  await expect(page.getByRole("button", { name: "Neon theme: on" })).toHaveAttribute("aria-pressed", "true");
+  await audit(page, "neon overview");
+
+  await page.getByRole("button", { name: "Use Iris measurements" }).click();
+  await audit(page, "neon data");
+  await page.getByRole("button", { name: "Preprocessing" }).click();
+  await page.getByRole("radio", { name: /Standard/ }).check();
+  await expect(chart(page, "Histogram of sepal length (cm) after preprocessing")).toBeVisible();
+  await audit(page, "neon preprocessing");
+
+  await nav(page, "Algorithm Lab");
+  await page.getByRole("button", { name: "Run clustering" }).click();
+  await expect(chart(page, "Cluster scatter plot")).toBeVisible(long);
+  await audit(page, "neon K-Means result");
+
+  await nav(page, "Comparison Studio");
+  await page.getByRole("button", { name: "Compare algorithms" }).click();
+  await expect(chart(page, "Hierarchical clusters")).toBeVisible(long);
+  await audit(page, "neon comparison");
+
+  await nav(page, "Settings");
+  await page.getByRole("button", { name: "Standard", exact: true }).click();
+  await expect.poll(theme).toBe("standard");
+  await audit(page, "settings after switching back");
+  expect(errors).toEqual([]);
+});

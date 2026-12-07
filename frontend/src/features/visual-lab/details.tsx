@@ -3,7 +3,7 @@ import { Chart } from "@/components/charts/Chart";
 import { Panel, Stat, Table } from "@/components/ui/layout";
 import { usePreview } from "@/lib/api/datasets";
 import type { ReductionResult } from "@/lib/api/types";
-import { SERIES } from "@/lib/colors";
+import { seriesColor } from "@/lib/colors";
 import { formatNumber } from "@/lib/format";
 
 const percent = (value: number | null) => (value === null ? "n/a" : `${(100 * value).toFixed(1)}%`);
@@ -27,7 +27,7 @@ export function PCADetails({ result }: { result: ReductionResult }) {
           <Chart
             label="Explained variance per component"
             height={220}
-            data={[{ type: "bar", x: numbers, y: pca.explained_variance_ratio as number[], marker: { color: SERIES }, hovertemplate: "PC%{x}: %{y:.1%}<extra></extra>" }]}
+            data={[{ type: "bar", x: numbers, y: pca.explained_variance_ratio as number[], marker: { color: seriesColor() }, hovertemplate: "PC%{x}: %{y:.1%}<extra></extra>" }]}
             layout={{ xaxis: { title: { text: "component" }, dtick: numbers.length > 20 ? undefined : 1 }, yaxis: { title: { text: "share of variance" }, tickformat: ".0%" } }}
           />
           <LineChart label="Cumulative explained variance" x={numbers} y={pca.cumulative_ratio} xTitle="components" yTitle="cumulative share" />

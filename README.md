@@ -24,6 +24,19 @@ not meaning.
 
 The screenshots are taken from the running application on its built-in sample data.
 
+### Neon theme
+
+A switchable theme brightens the interface and adds glow to panels, buttons and centroid markers. Turn
+it on with the button at the bottom of the sidebar, or under Settings. It is off by default, and your
+choice is remembered. Data points never glow, and 3D plots have no halos.
+
+| | | |
+|---|---|---|
+| ![Neon Algorithm Lab](docs/screenshots/neon-2-algorithm-lab.png) | ![Neon Visual Lab in 3D](docs/screenshots/neon-3-visual-lab.png) | ![Neon Comparison Studio](docs/screenshots/neon-4-comparison.png) |
+
+Both themes use cluster colours that were checked for colour-vision differences and contrast against
+their own backgrounds (see [docs/04-ui-design-system.md](docs/04-ui-design-system.md)).
+
 ## Contents
 
 - [ClusterVerse](#clusterverse)
@@ -61,7 +74,7 @@ The screenshots are taken from the running application on its built-in sample da
 | **Visual Lab** | PCA (scree plot, eigenvectors, loadings), t-SNE and UMAP in 2D or 3D; colour by clusters or a feature; point details; optional clustering of the projection, behind an explicit warning |
 | **Comparison Studio** | One shared pipeline for all three algorithms; aligned colours; two ways of scoring noise; agreement between groupings; optional held-out label column; plain notes on why they differ |
 | **Experiment History** | Save, reopen, compare, rerun, export (CSV or JSON) and delete |
-| **Settings** | Server limits, retention, and deletion of your session data |
+| **Settings** | Standard or Neon theme, server limits, retention, and deletion of your session data |
 
 ## Architecture
 
@@ -418,6 +431,7 @@ tests that check it.
 - **Excel:** `.xlsx` only, one sheet at a time, and limited in size because it is slow to read.
 - **Reproducibility** is promised for the same machine, versions and thread settings, not across
   platforms.
+- **Switching theme rebuilds the page**, so text typed into a field is lost; choices and results are kept.
 - **Tested** on Windows 11 with Chromium. Other platforms and browsers are unverified. Accessibility
   is checked with automated rules and a keyboard test, not with screen readers.
 - **Experiments whose data has expired** keep their metrics and labels, but plots in the original

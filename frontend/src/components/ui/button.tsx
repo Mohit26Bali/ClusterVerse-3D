@@ -9,8 +9,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Hover lightens: darkening would drop the label below the contrast minimum.
-        primary: "bg-violet text-bg hover:bg-violet-hover",
-        secondary: "border border-border bg-elevated text-text hover:border-violet/60",
+        primary: "bg-violet text-bg hover:bg-violet-hover neon:shadow-[0_0_18px_-2px_var(--color-violet)]",
+        secondary: "border border-border bg-elevated text-text hover:border-violet/60 neon:border-violet/40 neon:hover:shadow-[0_0_14px_-4px_var(--color-violet)]",
       },
       size: { sm: "h-8 px-3 text-xs", md: "h-9 px-4 text-sm" },
     },

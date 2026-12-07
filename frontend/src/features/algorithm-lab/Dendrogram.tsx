@@ -3,7 +3,8 @@ import type { Data } from "plotly.js";
 import { Chart } from "@/components/charts/Chart";
 import { Panel, Table } from "@/components/ui/layout";
 import type { HierarchicalModel } from "@/lib/api/types";
-import { clusterStyle, OTHER_COLOR } from "@/lib/colors";
+import { clusterStyle } from "@/lib/colors";
+import { palette } from "@/lib/theme";
 import { formatCount, formatNumber } from "@/lib/format";
 
 const LAST_MERGES = 10;
@@ -22,7 +23,7 @@ export function Dendrogram({ model, rowIndices }: { model: HierarchicalModel; ro
     // Gaps (null) separate the links within a single trace.
     x: dendrogram.icoord.flatMap((link) => [...link, null]) as number[],
     y: dendrogram.dcoord.flatMap((link) => [...link, null]) as number[],
-    line: { color: "#9aa5bf", width: 1 },
+    line: { color: palette().muted, width: 1 },
     hovertemplate: "merge height %{y:.4g}<extra></extra>",
     showlegend: false,
   };
@@ -33,7 +34,7 @@ export function Dendrogram({ model, rowIndices }: { model: HierarchicalModel; ro
     y: positions.map(() => 0),
     marker: {
       size: 8,
-      color: dendrogram.leaf_clusters.map((c) => (c === null ? OTHER_COLOR : clusterStyle(c).color)),
+      color: dendrogram.leaf_clusters.map((c) => (c === null ? palette().other : clusterStyle(c).color)),
       symbol: dendrogram.leaf_clusters.map((c) => (c === null ? "circle-open" : clusterStyle(c).symbol2d)),
     },
     text: dendrogram.leaf_clusters.map((c, i) => `${names[i]} · ${c === null ? "spans clusters" : clusterStyle(c).name}`),
@@ -54,7 +55,7 @@ export function Dendrogram({ model, rowIndices }: { model: HierarchicalModel; ro
           xaxis: { tickvals: positions, ticktext: names, tickangle: -90, showgrid: false, zeroline: false },
           yaxis: { title: { text: "merge distance" }, rangemode: "tozero" },
           margin: { l: 56, r: 8, t: 8, b: 72 },
-          shapes: line === null ? [] : [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: line, y1: line, line: { color: "#e6eaf5", width: 1 } }],
+          shapes: line === null ? [] : [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: line, y1: line, line: { color: palette().ink, width: 1 } }],
         }}
       />
       <ul className="mt-2 space-y-1 text-xs text-muted">

@@ -88,3 +88,36 @@ chaining) and phrased as possible explanations.
   3D with explicit rotate mode.
 - Keyboard operation, visible focus, labelled controls, data-table alternative for charts, no
   colour-only meaning, `aria-live` for job status.
+
+## 6. Neon theme (optional)
+
+Off by default; switched in the sidebar or Settings and remembered in the browser. It changes colour
+tokens, adds glow to panels, primary buttons, the active navigation item, focus rings and centroid
+markers, and a faint violet and cyan wash to the page background. Data points never glow, 3D plots
+have no halos, and nothing animates.
+
+| Token | Standard | Neon |
+|---|---|---|
+| `bg` / `surface` / `elevated` | #080B14 / #101626 / #151E30 | #05020F / #0B0618 / #120A26 |
+| `border` | #232E47 | #2A1B55 |
+| `text` / `muted` | #E6EAF5 / #9AA5BF | #F1ECFF / #A79BD1 |
+| `violet` / hover | #8B5CF6 / #A78BFA | #B266FF / #C58CFF |
+| `cyan` | #22D3EE | #00F0FF |
+| `success` / `warning` / `error` | #34D399 / #FBBF24 / #FB7185 | #39FF9A / #FFE14D / #FF4D8D |
+
+**Cluster hues, neon:** #2E8BFF, #FF5F12, #00B89A, #CC9000, #FF3D9A, #0FB82E, #A07BFF, #FF4D58, with
+noise #8C84AD and "other" #B7AEE0. The first attempt (more luminous hues) failed the lightness band of
+the colour validator, so yellow, orange and green were darkened until all checks passed against the
+plot surface #0B0618: lightness band, chroma floor, colour-vision separation (worst adjacent pair ΔE
+10.7), normal-vision separation (ΔE 20.6) and contrast of at least 3:1. For scatter plots, the first
+three hues pass the all-pairs checks, with one tritan pair in the floor band (ΔE 6.4). That is
+acceptable only because shapes, number labels, a legend and a table view also carry identity, and they
+do.
+
+**Text contrast on the neon surfaces:** body text 17.8:1, muted text 7.5 to 8.1:1, primary button
+label on violet 6.1:1 (8.4:1 on hover), error 6.4:1, violet 5.9:1. A browser test audits the neon
+theme's main screens with the same automated accessibility rules as the standard theme.
+
+**Mechanics:** the theme is a `data-theme` attribute on the page. Interface colours are CSS variables,
+and `neon:` styles apply only while it is on. Chart colours come from `lib/theme.ts` and are read
+when a chart is built, so switching rebuilds the page.

@@ -1,13 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { clusterTraces, displayIndices } from "@/components/charts/clusters";
 import { ParamForm } from "@/features/algorithm-lab/ParamForm";
 import { DEFAULTS, SCHEMAS } from "@/features/algorithm-lab/params";
 import { MetricStat } from "@/features/algorithm-lab/Results";
 import { pollDelay } from "@/lib/api/jobs";
 import type { DatasetDetail, Metric } from "@/lib/api/types";
-import { clusterStyle, CLUSTER_COLORS, NOISE_COLOR, OTHER_COLOR } from "@/lib/colors";
+import { clusterStyle, CLUSTER_SLOTS } from "@/lib/colors";
+import { palette, PALETTES, useTheme } from "@/lib/theme";
 import { formatNumber, metricText } from "@/lib/format";
 import { dataRequest, describePipeline, initialPipeline } from "@/lib/pipeline";
 
@@ -110,7 +111,7 @@ describe("cluster drawing", () => {
     const markers = traces.map((t) => t as { name?: string; text?: string[]; marker?: { color: string } });
 
     expect(markers.map((t) => t.name).slice(0, 3)).toEqual(["Noise (1)", "Cluster 0 (2)", "Cluster 1 (1)"]);
-    expect(markers[0]!.marker!.color).toBe(NOISE_COLOR);
+    expect(markers[0]!.marker!.color).toBe(palette().noise);
     expect(markers[2]!.text![0]).toBe("Row 4 · Cluster 1");
     expect(markers[3]!.text).toEqual(["0", "1"]);
   });
@@ -123,9 +124,9 @@ describe("cluster drawing", () => {
   });
 
   it("keeps a cluster's style stable and never cycles hues", () => {
-    expect(clusterStyle(2).color).toBe(CLUSTER_COLORS[2]);
-    expect(clusterStyle(8).color).toBe(OTHER_COLOR);
-    expect(new Set(CLUSTER_COLORS.map((_, i) => clusterStyle(i).symbol3d)).size).toBe(8);
+    expect(clusterStyle(2).color).toBe(palette().clusters[2]);
+    expect(clusterStyle(8).color).toBe(palette().other);
+    expect(new Set(Array.from({ length: CLUSTER_SLOTS }, (_, i) => clusterStyle(i).symbol3d)).size).toBe(8);
   });
 
   it("thins points for display only, evenly", () => {
@@ -136,5 +137,45 @@ describe("cluster drawing", () => {
   it("backs off while polling, up to a ceiling", () => {
     expect(pollDelay(0)).toBeLessThan(pollDelay(5));
     expect(pollDelay(100)).toBe(1500);
+  });
+});
+
+describe("themes", () => {
+  afterEach(() => useTheme.getState().setTheme("standard"));
+
+  it("give every theme eight distinct cluster hues and keep other colours apart from them", () => {
+    for (const colors of Object.values(PALETTES)) {
+      expect(new Set(colors.clusters).size).toBe(CLUSTER_SLOTS);
+      expect(colors.clusters).not.toContain(colors.noise);
+      expect(colors.clusters).not.toContain(colors.other);
+    }
+  });
+
+  it("switch the page theme, remember it, and recolour clusters", () => {
+    const standard = clusterStyle(0).color;
+
+    useTheme.getState().setTheme("neon");
+
+    expect(document.documentElement.dataset.theme).toBe("neon");
+    expect(localStorage.getItem("clusterverse-theme")).toBe("neon");
+    expect(clusterStyle(0).color).toBe(PALETTES.neon.clusters[0]);
+    expect(clusterStyle(0).color).not.toBe(standard);
+  });
+
+  it("limits glow to the neon theme and never gives data points one", () => {
+    expect(PALETTES.standard.glow).toBe(false);
+    const { traces } = clusterTraces({
+      coordinates: [[0, 0], [1, 1]], labels: [0, 1], rowIndices: [0, 1], axisLabels: ["x", "y"],
+      centroids: [[0, 0]], highlight: null,
+    });
+
+    useTheme.getState().setTheme("neon");
+    const glowing = clusterTraces({
+      coordinates: [[0, 0], [1, 1]], labels: [0, 1], rowIndices: [0, 1], axisLabels: ["x", "y"],
+      centroids: [[0, 0]], highlight: null,
+    }).traces;
+    // Only the centroid halo is added; the data traces are the same ones.
+    expect(glowing.length).toBe(traces.length + 1);
+    expect(glowing.filter((tr) => (tr as { name?: string }).name?.startsWith("Cluster"))).toHaveLength(2);
   });
 });

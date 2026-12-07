@@ -28,5 +28,5 @@ Each condition from the project brief and what checks it. Run everything with
   caveats are present; whether they teach well needs people to try them.
 - Accessibility is checked with automated rules and a keyboard test. It has not been tried with a
   screen reader, and chart internals are covered only by the data tables beside them.
-- Browser tests run in Chromium only.
+- Browser tests run in Chromium only, in both themes for the main screens.
 - Nothing here is a security audit. The application is built for one machine.
